@@ -61,16 +61,22 @@ code {
         --gradient-secondary: linear-gradient(135deg, hsl(36 100% 50%) 0%, hsl(36 100% 40%) 100%);
         --gradient-accent: linear-gradient(135deg, hsl(261 50% 55%) 0%, hsl(261 50% 45%) 100%);
         --gradient-hero: linear-gradient(180deg, hsl(88 45% 96%) 0%, hsl(0 0% 98%) 100%);
+        --gradient-mesh: radial-gradient(at 27% 37%, hsl(88 50% 93%) 0px, transparent 50%),
+                         radial-gradient(at 97% 21%, hsl(36 100% 90%) 0px, transparent 50%),
+                         radial-gradient(at 52% 99%, hsl(261 50% 90%) 0px, transparent 50%);
         
         /* Shadows */
         --shadow-sm: 0 1px 2px 0 hsl(88 20% 20% / 0.05);
         --shadow-md: 0 4px 6px -1px hsl(88 20% 20% / 0.1), 0 2px 4px -2px hsl(88 20% 20% / 0.05);
         --shadow-lg: 0 10px 15px -3px hsl(88 20% 20% / 0.1), 0 4px 6px -4px hsl(88 20% 20% / 0.05);
+        --shadow-xl: 0 20px 25px -5px hsl(88 20% 20% / 0.1), 0 8px 10px -6px hsl(88 20% 20% / 0.05);
         --shadow-glow: 0 0 20px hsl(88 50% 53% / 0.3);
+        --shadow-glow-lg: 0 0 40px hsl(88 50% 53% / 0.4);
         
         /* Animations */
         --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         --transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
         
         --radius: 0.75rem;
     }
@@ -108,10 +114,15 @@ code {
         --warning: 38 92% 50%;
         
         --gradient-hero: linear-gradient(180deg, hsl(150 15% 12%) 0%, hsl(150 15% 8%) 100%);
+        --gradient-mesh: radial-gradient(at 27% 37%, hsl(88 50% 15%) 0px, transparent 50%),
+                         radial-gradient(at 97% 21%, hsl(36 100% 15%) 0px, transparent 50%),
+                         radial-gradient(at 52% 99%, hsl(261 50% 15%) 0px, transparent 50%);
         --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
         --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -2px hsl(0 0% 0% / 0.2);
         --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -4px hsl(0 0% 0% / 0.3);
+        --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.5), 0 8px 10px -6px hsl(0 0% 0% / 0.4);
         --shadow-glow: 0 0 30px hsl(88 50% 53% / 0.4);
+        --shadow-glow-lg: 0 0 60px hsl(88 50% 53% / 0.6);
     }
 }
 
@@ -153,6 +164,157 @@ code {
     
     .hide-scrollbar::-webkit-scrollbar {
         display: none;
+    }
+    
+    /* Glassmorphism */
+    .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .glass-dark {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Animated gradient background */
+    .gradient-mesh {
+        background: var(--gradient-mesh);
+        background-size: 200% 200%;
+        animation: gradientShift 15s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+        0%, 100% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+    
+    /* Hover animations */
+    .hover-lift {
+        transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+    
+    .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .hover-glow {
+        transition: box-shadow var(--transition-smooth);
+    }
+    
+    .hover-glow:hover {
+        box-shadow: var(--shadow-glow-lg);
+    }
+    
+    .hover-scale {
+        transition: transform var(--transition-bounce);
+    }
+    
+    .hover-scale:hover {
+        transform: scale(1.05);
+    }
+    
+    /* Image overlay effects */
+    .image-overlay {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .image-overlay::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+        opacity: 0;
+        transition: opacity var(--transition-smooth);
+        z-index: 1;
+    }
+    
+    .image-overlay:hover::before {
+        opacity: 1;
+    }
+    
+    .image-overlay img {
+        transition: transform var(--transition-smooth);
+    }
+    
+    .image-overlay:hover img {
+        transform: scale(1.1);
+    }
+    
+    /* Shimmer loading effect */
+    .shimmer {
+        background: linear-gradient(90deg, 
+            hsl(var(--muted)) 0%, 
+            hsl(var(--background)) 50%, 
+            hsl(var(--muted)) 100%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+    
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+        100% {
+            background-position: 200% 0;
+        }
+    }
+    
+    /* Pulse animation */
+    .pulse-glow {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.7;
+        }
+    }
+    
+    /* Floating animation */
+    .float {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+    
+    /* Slide in animation */
+    .slide-in {
+        animation: slideIn 0.5s ease-out forwards;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 }
 
