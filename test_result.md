@@ -101,3 +101,125 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the Kiwi Kisan Window mobile app thoroughly. The app is a franchise management system with 4 main screens accessible via bottom navigation."
+
+frontend:
+  - task: "Home Page Dashboard"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/HomePage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing required - verify home page loads with header, quick stats cards, training progress, quick actions, and announcements"
+
+  - task: "Learn Page LMS"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/LearnPage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing required - verify learning center with stats, franchise modules, and module navigation"
+
+  - task: "Order Page Inventory"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/OrderPage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing required - verify inventory page with search, categories, products grid, and cart functionality"
+
+  - task: "Profile Page"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/ProfilePage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing required - verify profile page with user info, stats, settings menu, and dark mode toggle"
+
+  - task: "Module Detail Page"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/ModuleDetail.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing required - verify module detail shows 10 courses with correct status (completed, in-progress, locked)"
+
+  - task: "Product Detail Page"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/ProductDetail.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing required - verify product detail with quantity stepper, add to cart, and view cart functionality"
+
+  - task: "Cart Page"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/Cart.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing required - verify cart shows items, quantity adjustment, remove items, order summary, and checkout"
+
+  - task: "Bottom Navigation"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing required - verify bottom navigation works between all 4 screens and hides on detail pages"
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+
+test_plan:
+  current_focus:
+    - "Home Page Dashboard"
+    - "Learn Page LMS"
+    - "Order Page Inventory"
+    - "Profile Page"
+    - "Module Detail Page"
+    - "Product Detail Page"
+    - "Cart Page"
+    - "Bottom Navigation"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "testing"
+    - message: "Starting comprehensive testing of Kiwi Kisan Window mobile app. Will test all 8 main components including navigation, pages, and user interactions. Testing will be done with mobile viewport (480x800) as specified."
