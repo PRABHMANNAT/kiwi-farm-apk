@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
-import { ArrowLeft, Plus, Minus, ShoppingCart, Star, Package, Truck } from 'lucide-react';
+import { ArrowLeft, Plus, Minus, ShoppingCart, Star, Package, Truck, Shield, Zap } from 'lucide-react';
 import { toast } from 'sonner';
 
 export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
@@ -21,6 +21,37 @@ export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
     setQuantity(1);
   };
 
+  const features = [
+    {
+      icon: Package,
+      title: 'Quality Assured',
+      description: 'Premium quality products',
+      color: 'text-primary',
+      bgColor: 'bg-primary/10',
+    },
+    {
+      icon: Truck,
+      title: 'Fast Delivery',
+      description: '3-5 business days',
+      color: 'text-secondary',
+      bgColor: 'bg-secondary/10',
+    },
+    {
+      icon: Shield,
+      title: 'Secure Payment',
+      description: '100% safe transactions',
+      color: 'text-accent',
+      bgColor: 'bg-accent/10',
+    },
+    {
+      icon: Zap,
+      title: 'Fresh Stock',
+      description: 'Regularly updated',
+      color: 'text-success',
+      bgColor: 'bg-success/10',
+    },
+  ];
+
   return (
     <div className="min-h-screen pb-8">
       {/* Header */}
@@ -29,7 +60,7 @@ export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
           variant="ghost"
           size="sm"
           onClick={onBack}
-          className="-ml-2 mb-4"
+          className="-ml-2 mb-4 hover:bg-muted"
         >
           <ArrowLeft className="w-5 h-5 mr-1" />
           Back
@@ -38,8 +69,24 @@ export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
 
       {/* Product Image */}
       <div className="px-6 mb-6">
-        <div className="aspect-square bg-gradient-to-br from-primary/10 via-secondary/5 to-accent/5 rounded-3xl flex items-center justify-center text-9xl shadow-lg">
-          {product.image}
+        <div className="aspect-square rounded-3xl overflow-hidden shadow-xl relative group image-overlay">
+          <img 
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute top-4 right-4">
+            <Badge 
+              variant="outline" 
+              className={`backdrop-blur-sm ${
+                product.stock === 'Low Stock' 
+                  ? 'bg-warning/90 border-warning text-warning-foreground' 
+                  : 'bg-success/90 border-success text-success-foreground'
+              }`}
+            >
+              {product.stock}
+            </Badge>
+          </div>
         </div>
       </div>
 
@@ -54,16 +101,6 @@ export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
           </div>
           
           <div className="flex items-center gap-3 mb-4">
-            <Badge 
-              variant="outline" 
-              className={`${
-                product.stock === 'Low Stock' 
-                  ? 'border-warning/50 text-warning bg-warning/5' 
-                  : 'border-success/50 text-success bg-success/5'
-              }`}
-            >
-              {product.stock}
-            </Badge>
             <div className="flex items-center gap-1">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-secondary text-secondary" />
@@ -78,33 +115,21 @@ export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
           </div>
         </div>
 
-        {/* Features */}
-        <Card className="p-4 border-border/50">
-          <h3 className="font-semibold text-foreground mb-3">Product Details</h3>
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <Package className="w-4 h-4 text-primary" />
+        {/* Features Grid */}
+        <div className="grid grid-cols-2 gap-3">
+          {features.map((feature, index) => (
+            <Card key={index} className="p-4 border-border/50 hover-lift cursor-pointer group">
+              <div className={`p-2 ${feature.bgColor} rounded-lg w-fit mb-2 group-hover:scale-110 transition-transform`}>
+                <feature.icon className={`w-4 h-4 ${feature.color}`} />
               </div>
-              <div>
-                <p className="text-sm font-medium text-foreground">Quality Assured</p>
-                <p className="text-xs text-muted-foreground">Premium quality products</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-secondary/10 rounded-lg">
-                <Truck className="w-4 h-4 text-secondary" />
-              </div>
-              <div>
-                <p className="text-sm font-medium text-foreground">Fast Delivery</p>
-                <p className="text-xs text-muted-foreground">3-5 business days</p>
-              </div>
-            </div>
-          </div>
-        </Card>
+              <p className="text-sm font-medium text-foreground">{feature.title}</p>
+              <p className="text-xs text-muted-foreground">{feature.description}</p>
+            </Card>
+          ))}
+        </div>
 
         {/* Quantity Selector */}
-        <Card className="p-5 border-border/50">
+        <Card className="p-5 border-border/50 shadow-md">
           <h3 className="font-semibold text-foreground mb-4">Select Quantity</h3>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -113,7 +138,7 @@ export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
                 variant="outline"
                 onClick={() => handleQuantityChange(-1)}
                 disabled={quantity <= 1}
-                className="border-border/50 hover:border-primary/50"
+                className="border-border/50 hover:border-primary/50 hover:bg-primary/10 hover-scale"
               >
                 <Minus className="w-4 h-4" />
               </Button>
@@ -125,7 +150,7 @@ export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
                 variant="outline"
                 onClick={() => handleQuantityChange(1)}
                 disabled={quantity >= 99}
-                className="border-border/50 hover:border-primary/50"
+                className="border-border/50 hover:border-primary/50 hover:bg-primary/10 hover-scale"
               >
                 <Plus className="w-4 h-4" />
               </Button>
@@ -141,7 +166,7 @@ export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
         <div className="flex gap-3">
           <Button
             onClick={handleAddToCart}
-            className="flex-1 bg-primary hover:bg-primary-dark text-primary-foreground h-12"
+            className="flex-1 bg-primary hover:bg-primary-dark text-primary-foreground h-12 shadow-lg hover-glow"
           >
             <ShoppingCart className="w-5 h-5 mr-2" />
             Add to Cart
@@ -149,7 +174,7 @@ export const ProductDetail = ({ product, onBack, onAddToCart, onViewCart }) => {
           <Button
             onClick={onViewCart}
             variant="outline"
-            className="border-primary/50 text-primary hover:bg-primary/10 h-12 px-6"
+            className="border-primary/50 text-primary hover:bg-primary/10 h-12 px-6 hover-scale"
           >
             View Cart
           </Button>
